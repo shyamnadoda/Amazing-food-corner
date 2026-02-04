@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Added Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Added Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Delicious Eats - Your Recipe Hub</title>
+    <style>
+        /* Inline CSS for quick enhancements - move to style.css for production */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ecf0f1;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            margin: 0;
+            color: #f39c12;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+        }
+        nav li {
+            display: inline;
+            margin: 0 15px;
+        }
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #f39c12;
+        }
+        #search {
+            margin-top: 20px;
+            padding: 10px;
+            width: 300px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #home {
+            background: url('https://via.placeholder.com/1200x400/34495e/2c3e50?text=Delicious+Eats') no-repeat center/cover;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .featured-recipes {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        .recipe-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+        }
+        .recipe-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        button {
+            background: #f39c12;
+            color: #2c3e50;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #e67e22;
+        }
+        .recipe-detail {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            display: none;
+        }
+        #categories ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        #categories li {
+            margin: 10px;
+        }
+        #categories a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        #categories a:hover {
+            background: #f39c12;
+            color: #2c3e50;
+        }
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            padding: 20px;
+            color: #ecf0f1;
+        }
+        footer a {
+            color: #f39c12;
+            text-decoration: none;
+        }
+        /* Animation for fade-in */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Amazing Food corner</h1>
+        <nav>
+            <ul>
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#recipes"><i class="fas fa-utensils"></i> Recipes</a></li>
+                <li><a href="#categories"><i class="fas fa-list"></i> Categories</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+        <input type="text" id="search" placeholder="Search recipes...">
+    </header>
+
+    <section id="home" class="fade-in">
+        <h2>Welcome to Delicious Eats!</h2>
+        <p>Discover mouthwatering recipes from around the world. Share your favorites and get inspired.</p>
+        <div class="featured-recipes">
+            <div class="recipe-card">
+                <img src="pasta.jpg" alt="Pasta">
+                <h3>Pasta</h3>
+                <p>A classic Italian dish with cheese, crecipe and pancetta.</p>
+                <button onclick="showRecipe('recipe1')">View Recipe</button>
+            </div>
+            <div class="recipe-card">
+                <img src="snow white cup cake.jpg" alt="snow white cup cake">
+                <h3>snow white cup cake</h3>
+                <p>Chewy, gooey cake perfect for any occasion.</p>
+                <button onclick="showRecipe('recipe2')">View Recipe</button>
+            </div>
+            <div class="recipe-card">
+                <img src="classic cheese pizza.jpg" alt="classic cheese pizza">
+                <h3>classic cheese pizza</h3>
+                <p>Amazing food corner's best pizza dish.</p>
+                <button onclick="showRecipe('recipe3')">View Recipe</button>
+            </div>
+            <div class="recipe-card">
+                <img src="pav bhaji.jpg" alt="pav bhaji">
+                <h3>pav bhaji</h3>
+                <p>best and spicy pav bhaji.</p>
+                <button onclick="showRecipe('recipe4')">View Recipe</button>
+            </div>
+            <!-- Added a third recipe for more content -->
+        </div>
+    </section>
+
+    <section id="recipes">
+        <h2>Recipes</h2>
+        <div id="recipe1" class="recipe-detail">
+            <h3>Pasta </h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>200g spaghetti</li>
+                <li>100g pancetta</li>
+                <li>2 spoon chilie flex</li>
+                <li>50g Parmesan cheese</li>
+                <li>Black pepper</li>
+            </ul>
+            <h4>Instructions:</h4>
+            <ol>
+                <li>Cook pasta in salted water.</li>
+                <li>Fry pancetta until crispy.</li>
+                <li>Mix chilie flex and cheese, then combine with hot pasta.</li>
+                <li>Serve with pepper.</li>
+            </ol>
+        </div>
+        <div id="recipe2" class="recipe-detail">
+            <h3>snow white cup cake</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>1 cup butter</li>
+                <li>1 cup sugar</li>
+                <li>1 egg</li>
+                <li>2 cups flour</li>
+                <li>1 cup chocolate chips</li>
+            </ul>
+            <h4>Instructions:</h4>
+            <ol>
+                <li>Cream butter and sugar.</li>
+                <li>Add egg and flour.</li>
+                <li>Mix in chocolate chips.</li>
+                <li>Bake at 350°F for 10-12 minutes.</li>
+            </ol>
+        </div>
+        <!-- Added third recipe -->
+        <div id="recipe3" class="recipe-detail">
+            <h3>Classic cheese pizza</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>1 pizza</li>
+                <li>1 spoon mayonnaise</li>
+                <li>1/4 cup Parmesan cheese</li>
+                <li>2 schezwan chutney</li>
+                <li>Black pepper</li>
+            </ul>
+            <h4>Instructions:</h4>
+            <ol>
+                <li>Chop lettuce and place in bowl.</li>
+                <li>Add dressing and toss.</li>
+                <li>Top with cheese, croutons, and pepper.</li>
+                <li>Serve immediately.</li>
+            </ol>
+        </div>
+        <div id="recipe4" class="recipe-detail">
+            <h3>spicy pav bhaji</h3>
+            <h4>Ingredients</h4>
+            <ul>
+                <li>add poteto and tometo peste</li>
+                <li>1 cup mattr</li>
+                <li>1 spoon oil</li>
+                <li>10-13 minutes boile in stove</li>
+            </ul>
+            <h4>Instructions</h4>
+            <ol>
+                <li>garlik spred on bhaji</li>
+                <li>cheese add in bhaji</li>
+                <li>boile pav in stove</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="categories">
+        <h2>Categories</h2>
+        <ul>
+            <li><a href="#"><i class="fas fa-pizza-slice"></i> Italian</a></li>
+            <li><a href="#"><i class="fas fa-birthday-cake"></i> Desserts</a></li>
+            <li><a href="#"><i class="fas fa-leaf"></i> Vegan</a></li>
+            <li><a href="#"><i class="fas fa-clock"></i> Quick Meals</a></li>
+        </ul>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            <label for="message">Message:</label>
+            <textarea id="message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Delicious Eats. All rights reserved.</p>
+        <p>Follow us on <a href="#"><i class="fab fa-instagram"></i> Instagram</a> | <a href="#"><i class="fab fa-twitter"></i> Twitter</a></p>
+    </footer>
+
+    <script>
+        // JavaScript for interactivity
+        function showRecipe(id) {
+            // Hide all recipes
+            const recipes = document.querySelectorAll('.recipe-detail');
+            recipes.forEach(recipe => recipe.style.display = 'none');
+            // Show the selected one
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // Search functionality
+        document.getElementById('search').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const recipes = document.querySelectorAll('.recipe-detail');
+            recipes.forEach(recipe => {
+                const title = recipe.querySelector('h3').textContent.toLowerCase();
+                recipe.style.display = title.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // Form submission (basic alert for demo)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message!');
+            this.reset();
+        });
+
+        // Added smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
